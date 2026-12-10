@@ -361,7 +361,7 @@ func (rm *resourceManager) sdkUpdate(
 	if latest.ko.Status.SubscriptionStatus != nil {
 		if !ackutil.InStrings(*latest.ko.Status.SubscriptionStatus, []string{"active", "no-permission", "topic-not-exist"}) {
 			return nil, ackrequeue.NeededAfter(
-				fmt.Errorf("resource is in %s state, cannot be updated",
+				fmt.Errorf("resource is in %s state; waiting to update (retry in 30s)",
 					*latest.ko.Status.SubscriptionStatus),
 				time.Duration(30)*time.Second,
 			)
